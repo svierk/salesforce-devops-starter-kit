@@ -26,6 +26,8 @@ Best for production and long-lived sandbox connections, as it does not rely on a
 
    A new external client app can take a few minutes to become active. Until then, the login fails with `client identifier invalid`.
 
+   A **Dev Hub** logged in through an external client app - or through a connected app that was migrated to one, which keeps its consumer key - creates scratch orgs, but the CLI can't log in to them: the signup can't replicate an external client app into the new org, and the run fails with `External client app is not installed in this org`. Set `signup-connected-app: PlatformCLI` on `scratch-org-ci.yml` and `create-scratch-org.yml`, and the signup uses the Salesforce CLI's own connected app instead ([forcedotcom/cli#3515](https://github.com/forcedotcom/cli/issues/3515)). Every failed attempt leaves a scratch org behind that counts against the Dev Hub's limit until it expires.
+
 3. Store these three values as repository secrets:
 
    - `SFDX_CONSUMER_KEY` - the app's consumer key (client ID)
