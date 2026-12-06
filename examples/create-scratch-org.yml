@@ -38,12 +38,15 @@ permissions:
 
 jobs:
   create-scratch-org:
-    uses: svierk/salesforce-devops-starter-kit/.github/workflows/create-scratch-org.yml@v1.8.1
+    uses: svierk/salesforce-devops-starter-kit/.github/workflows/create-scratch-org.yml@v1.9.0
     with:
       org-name: ${{ inputs.org-name }}
       description: ${{ inputs.description }}
       admin-email: ${{ inputs.admin-email }}
       duration-days: ${{ inputs.duration-days }}
+      # Dev Hub logged in through an external client app? Let the Salesforce
+      # CLI's own connected app set up the scratch org, or the login to it fails:
+      # signup-connected-app: PlatformCLI
       source-dir: force-app
       # Build what the deploy needs but Git does not hold, e.g. the UI bundles
       # of a Multi-Framework project - an npm script in your root package.json:
