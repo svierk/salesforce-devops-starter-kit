@@ -179,7 +179,7 @@ jobs:
 
       - name: Create Scratch Org
         id: scratch
-        uses: svierk/sfdx-create-scratch-org@feat/signup-app-for-external-client-apps
+        uses: svierk/sfdx-create-scratch-org@v1.4.0
         with:
           target-dev-hub: devhub
           definition-file: ${{ inputs.definition-file }}
@@ -217,7 +217,7 @@ jobs:
       - name: Prepare Agents
         id: agents
         if: ${{ inputs.deploy-metadata && inputs.deploy-agents }}
-        uses: svierk/sfdx-agent-deploy@fix/publish-from-any-package-directory
+        uses: svierk/sfdx-agent-deploy@v1.1.1
         with:
           phase: prepare
           source-dir: ${{ inputs.source-dir }}
@@ -280,7 +280,7 @@ jobs:
           # user in an Agent Script, which is different in every org. Set it as a
           # repository or environment variable.
           SF_AGENT_USERNAME: ${{ vars.SF_AGENT_USERNAME }}
-        uses: svierk/sfdx-agent-deploy@fix/publish-from-any-package-directory
+        uses: svierk/sfdx-agent-deploy@v1.1.1
         with:
           source-dir: ${{ inputs.source-dir }}
           target-org: ${{ steps.scratch.outputs.username }}
