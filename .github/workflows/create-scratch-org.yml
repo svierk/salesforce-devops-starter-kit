@@ -33,6 +33,11 @@ on:
         required: false
         type: string
         default: '7'
+      signup-connected-app:
+        description: Connected app that the signup configures in the new scratch org. Set it to "PlatformCLI" when the Dev Hub is logged in through an external client app - otherwise the org is created, but the CLI can't log in to it ("External client app is not installed in this org"). Leave empty to use the app of the Dev Hub login.
+        required: false
+        type: string
+        default: ''
       source-dir:
         description: Source directory to deploy to the scratch org.
         required: false
@@ -174,11 +179,12 @@ jobs:
 
       - name: Create Scratch Org
         id: scratch
-        uses: svierk/sfdx-create-scratch-org@v1.3.4
+        uses: svierk/sfdx-create-scratch-org@feat/signup-app-for-external-client-apps
         with:
           target-dev-hub: devhub
           definition-file: ${{ inputs.definition-file }}
           duration-days: ${{ inputs.duration-days }}
+          signup-connected-app: ${{ inputs.signup-connected-app }}
           name: ${{ inputs.org-name }}
           description: ${{ inputs.description }}
           admin-email: ${{ inputs.admin-email }}
