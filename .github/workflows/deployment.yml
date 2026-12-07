@@ -214,7 +214,7 @@ jobs:
 
       - name: Run Agent Tests
         if: ${{ inputs.deploy-agents && inputs.agent-tests && !inputs.dry-run }}
-        uses: svierk/sfdx-run-tests@v1.5.0
+        uses: svierk/sfdx-run-tests@v1.6.0
         with:
           apex: false
           agent: true
