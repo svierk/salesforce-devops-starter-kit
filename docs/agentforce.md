@@ -116,27 +116,27 @@ To compose your own pipeline, call [`sfdx-agent-deploy`](https://github.com/svie
 ```yaml
 - name: Prepare Agents
   id: agents
-  uses: svierk/sfdx-agent-deploy@v1.0.1
+  uses: svierk/sfdx-agent-deploy@v1.1.1
   with:
     phase: prepare
     source-dir: force-app
     target-org: ci
 
 - name: Deploy Metadata
-  uses: svierk/sfdx-deploy@v1.4.0
+  uses: svierk/sfdx-deploy@v1.6.0
   with:
     source-dir: force-app
     exclude: ${{ steps.agents.outputs.exclude }}
     target-org: ci
 
 - name: Deploy Agents
-  uses: svierk/sfdx-agent-deploy@v1.0.1
+  uses: svierk/sfdx-agent-deploy@v1.1.1
   with:
     source-dir: force-app
     target-org: ci
 
 - name: Run Agent Tests
-  uses: svierk/sfdx-run-tests@v1.4.0
+  uses: svierk/sfdx-run-tests@v1.6.0
   with:
     apex: false
     agent: true

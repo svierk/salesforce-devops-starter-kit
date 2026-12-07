@@ -235,7 +235,7 @@ jobs:
           post-publish-dir: ${{ inputs.agent-post-publish-dir }}
 
       - name: Run Tests
-        uses: svierk/sfdx-run-tests@v1.5.0
+        uses: svierk/sfdx-run-tests@v1.6.0
         with:
           apex: true
           agent: ${{ inputs.deploy-agents && inputs.agent-tests }}
