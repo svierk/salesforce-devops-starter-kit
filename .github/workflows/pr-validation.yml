@@ -3,6 +3,7 @@ name: PR Validation
 # Reusable workflow that validates a pull request without changing the target
 # org: it runs static code analysis and a check-only (dry-run) delta deployment
 # including Apex tests, and compiles the Agent Script of the Agentforce agents.
+# A new push to the pull request cancels the validation still running for it.
 # Call it from your own repository via `uses:`.
 
 on:
@@ -82,6 +83,12 @@ jobs:
     # An empty string means no environment and the repository secrets; pass one
     # to validate against the org behind that environment instead.
     environment: ${{ inputs.environment }}
+    # A new push to a pull request cancels the validation still running for the
+    # previous one. The environment is part of the group, so validations of one
+    # pull request against several orgs run side by side.
+    concurrency:
+      group: salesforce-${{ github.ref }}${{ inputs.environment && format('-{0}', inputs.environment) || '' }}
+      cancel-in-progress: true
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1

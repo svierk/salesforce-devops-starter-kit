@@ -3,6 +3,7 @@ name: Deployment
 # Reusable workflow that deploys Salesforce metadata to a target org (sandbox or
 # production). Supports a dry-run (validation only) mode, delta deployments,
 # anonymous Apex post-deploy scripts and the Agentforce agents of the project.
+# Deployments to the same environment run one at a time.
 
 on:
   workflow_call:
@@ -110,6 +111,15 @@ jobs:
     # An empty string means no environment; pass one to gate production behind
     # protection rules and resolve environment-scoped secrets.
     environment: ${{ inputs.environment }}
+    # Deployments to the same environment wait for each other instead of
+    # overlapping, in the order they started waiting. None is cancelled: each
+    # delta deployment carries only the changes of its own push.
+    # Without an environment, all deployments of the repository share one group.
+    # Groups don't reach across repositories.
+    concurrency:
+      group: salesforce-${{ inputs.environment || 'org' }}
+      cancel-in-progress: false
+      queue: max
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
