@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme';
 import MermaidDiagram from './components/MermaidDiagram.vue';
 import StrategyWizard from './components/StrategyWizard.vue';
 import './custom.css';
+import './raised.css';
 
 export default {
   extends: DefaultTheme,
