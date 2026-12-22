@@ -27,5 +27,10 @@
     "vitepress": "^1.6.4",
     "vitepress-plugin-llms": "^1.15.0",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "vitepress": {
+      "vite": "^6.4.6"
+    }
   }
 }
