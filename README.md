@@ -3,7 +3,7 @@
 [![Validation](https://github.com/svierk/salesforce-devops-starter-kit/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/svierk/salesforce-devops-starter-kit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/svierk/salesforce-devops-starter-kit?sort=semver)](https://github.com/svierk/salesforce-devops-starter-kit/releases/latest)
 
-<img src="./images/salesforce-devops-starter-kit.png" alt="Salesforce DevOps Starter Kit - composable CI/CD with GitHub Actions" width="900"/>
+<img src="./images/salesforce-devops-starter-kit.webp" alt="Salesforce DevOps Starter Kit - composable CI/CD with GitHub Actions" width="900"/>
 
 An open source starter kit for the Trailblazer Community that makes it easy to build flexible CI/CD pipelines for Salesforce projects with **GitHub Actions** - and to choose the org and branching strategy they run on.
 
