@@ -1,6 +1,7 @@
 /**
  * Light-touch brand theming for the Salesforce DevOps Starter Kit docs.
- * Only overrides VitePress design tokens - no structural CSS.
+ * Overrides VitePress design tokens, plus a few rules for the hero, the navbar
+ * and the tables. The raised look of cards and tables is in raised.css.
  */
 :root {
   /* Palette taken from the artwork: royal-blue bricks, violet blocks and the
@@ -213,4 +214,32 @@
 /* The page behind an enlarged diagram (MermaidDiagram.vue) stays put. */
 html.mermaid-dialog-open {
   overflow: hidden;
+}
+
+/* The raised surfaces that raised.css puts on cards, tables and code blocks. */
+:root {
+  --raised-bg: linear-gradient(180deg, #ffffff, #f4f7fe);
+  --raised-border: #d9e2f5;
+  --raised-edge: inset 0 1px 0 #fff;
+  --raised-shadow: 0 1px 2px rgba(20, 40, 100, 0.05), 0 8px 24px rgba(20, 40, 100, 0.05);
+  --raised-glow: 0 10px 32px rgba(29, 78, 216, 0.18);
+  --raised-hover: rgba(29, 78, 216, 0.05);
+  --raised-accent: linear-gradient(90deg, #5b21d6, #1d4ed8 40%, #00b8f0);
+  --raised-rim: #1d4ed8;
+  --raised-planet: #d9e3fb;
+  --raised-light-1: rgba(29, 78, 216, 0.16);
+  --raised-light-2: rgba(91, 33, 214, 0.1);
+}
+
+.dark {
+  --raised-bg: linear-gradient(180deg, rgba(28, 43, 78, 0.86), rgba(16, 24, 43, 0.94));
+  --raised-border: #263556;
+  --raised-edge: inset 0 1px 0 rgba(160, 200, 255, 0.1);
+  --raised-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --raised-glow: 0 8px 32px rgba(77, 124, 255, 0.24);
+  --raised-hover: rgba(107, 155, 255, 0.08);
+  --raised-rim: #bfd6ff;
+  --raised-planet: #1b3166;
+  --raised-light-1: rgba(77, 124, 255, 0.2);
+  --raised-light-2: rgba(139, 92, 246, 0.12);
 }

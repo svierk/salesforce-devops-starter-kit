@@ -693,9 +693,10 @@ watch(
 
 .wizard-panel {
   padding: 20px 22px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--raised-border);
+  border-radius: 14px;
+  background: var(--raised-bg);
+  box-shadow: var(--raised-edge), var(--raised-shadow);
 }
 
 /* Progress ---------------------------------------------------------------- */
@@ -726,7 +727,7 @@ watch(
 .wizard-bar-fill {
   height: 100%;
   border-radius: 2px;
-  background: var(--vp-c-brand-1);
+  background: var(--raised-accent);
   transition: width 0.25s ease;
 }
 
@@ -812,19 +813,22 @@ watch(
   gap: 4px;
   padding: 14px 16px;
   text-align: left;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
+  border: 1px solid var(--raised-border);
+  border-radius: 12px;
   background: var(--vp-c-bg);
+  box-shadow: var(--raised-edge);
   cursor: pointer;
   transition:
     border-color 0.2s,
     background-color 0.2s,
+    box-shadow 0.2s,
     transform 0.1s;
 }
 
 .wizard-option:hover {
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-bg-elv);
+  box-shadow: var(--raised-edge), var(--raised-glow);
 }
 
 .wizard-option:active {
