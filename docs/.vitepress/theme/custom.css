@@ -243,3 +243,17 @@ html.mermaid-dialog-open {
   --raised-light-1: rgba(77, 124, 255, 0.2);
   --raised-light-2: rgba(139, 92, 246, 0.12);
 }
+
+/* The living background (background-scene.ts), as "r, g, b".
+ * Blue, violet and cyan, like the bricks in the artwork. */
+:root {
+  --scene-a: 29, 78, 216;
+  --scene-b: 91, 33, 214;
+  --scene-c: 0, 150, 200;
+}
+
+.dark {
+  --scene-a: 77, 124, 255;
+  --scene-b: 139, 92, 246;
+  --scene-c: 0, 200, 248;
+}
